@@ -561,6 +561,27 @@
 
   // Product modal
   const pModal = $('#productModal');
+  const DEFAULT_REGULAR_FEATURES = ['Edit Nama Tamu Undangan'];
+  const DEFAULT_PREMIUM_FEATURES = [
+    'Dapat Custom : Nama Mempelai',
+    'Foto Kedua Mempelai',
+    'Informasi Mempelai',
+    'Kisah Mempelai',
+    'Event dan maps',
+    'Album',
+    'Wedding Gift',
+    'dll'
+  ];
+  const getPackageFeatures = (p, pkgId) => {
+    if (!p) return [];
+    if (pkgId === 'premium') {
+      return Array.isArray(p.premiumFeatures) && p.premiumFeatures.length
+        ? p.premiumFeatures : DEFAULT_PREMIUM_FEATURES;
+    }
+    if (Array.isArray(p.regularFeatures) && p.regularFeatures.length) return p.regularFeatures;
+    if (Array.isArray(p.features) && p.features.length) return p.features;
+    return DEFAULT_REGULAR_FEATURES;
+  };
   const hasPremium = (p) => !!(p && p.premiumEnabled !== false && Number(p.premiumPrice) > 0);
   const getPremiumPrice = (p) => hasPremium(p) ? Number(p.premiumPrice) : 0;
   const getPremiumAdd = (p) => hasPremium(p)
@@ -586,6 +607,8 @@
     $$('.package-option').forEach(el => {
       el.classList.toggle('active', el.getAttribute('data-package') === pkg.id);
     });
+    $('#modalFeatures').innerHTML = getPackageFeatures(currentProduct, pkg.id)
+      .map(f => `<span class="feature-tag">${C.escapeHTML(f)}</span>`).join('');
   };
   function trackProductClick(id) {
     if (!id) return;
@@ -608,8 +631,8 @@
     setText('modalDesc', p.description);
     setText('pkgStandarPrice', C.fmtIDR(p.price));
     setText('pkgPremiumPrice', hasPremium(p) ? C.fmtIDR(getPremiumPrice(p)) : '-');
-    setText('pkgStandarFeatures', (p.regularFeatures || p.features || []).join(' · ') || 'Edit Nama Tamu Undangan');
-    setText('pkgPremiumFeatures', (p.premiumFeatures || []).join(' · ') || 'Dapat Custom : Nama Mempelai, Foto Kedua Mempelai, Informasi Mempelai, Kisah Mempelai, Event dan maps, Album, Wedding Gift, dll');
+    setText('pkgStandarFeatures', getPackageFeatures(p, 'standar').join(' · '));
+    setText('pkgPremiumFeatures', getPackageFeatures(p, 'premium').join(' · '));
     $('#premiumPackageOption').style.display = hasPremium(p) ? '' : 'none';
     const standarRadio = document.querySelector('input[name="invitePackage"][value="standar"]');
     if (standarRadio) standarRadio.checked = true;
@@ -623,7 +646,6 @@
         <div class="mi-line"></div>
         <p class="mi-cat" id="modalPreviewCat">${C.escapeHTML(p.category)}</p>
       </div>`;
-    $('#modalFeatures').innerHTML = (p.features || []).map(f => `<span class="feature-tag">${C.escapeHTML(f)}</span>`).join('');
     updateModalPackageUI();
     pModal.classList.add('open');
     pModal.setAttribute('aria-hidden', 'false');
