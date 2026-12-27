@@ -1,15 +1,10 @@
 {
   "functions": {
     "api/store/[slug].js": {
-      "includeFiles": [
-        "store/**",
-        "data/**"
-      ]
+      "includeFiles": "{store,data}/**"
     },
     "api/affiliates/sync.js": {
-      "includeFiles": [
-        "data/**"
-      ]
+      "includeFiles": "data/**"
     }
   },
   "rewrites": [
