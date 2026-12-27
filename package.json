@@ -1,0 +1,17 @@
+{
+  "name": "connvite-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Connvite - Undangan Digital Online by Connvel Team",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.1",
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,21 @@
+﻿{
+  "functions": {
+    "api/store/[slug].js": {
+      "includeFiles": "{store,data}/**"
+    },
+    "api/affiliates/sync.js": {
+      "includeFiles": "data/**"
+    }
+  },
+  "rewrites": [
+    { "source": "/favicon.svg", "destination": "/assets/favicon.svg" },
+    { "source": "/store/:slug", "destination": "/api/store/:slug" },
+    { "source": "/dashboard-affiliate", "destination": "/dashboard-affiliate/index.html" },
+    { "source": "/officialconnvelteam/godashconnvel", "destination": "/dashboard-connvel/index.html" },
+    { "source": "/officialconnvelteam/godashconnvel/", "destination": "/dashboard-connvel/index.html" }
+  ],
+  "redirects": [
+    { "source": "/store", "destination": "/store/officialstore", "permanent": true },
+    { "source": "/dashboard-connvel", "destination": "/officialconnvelteam/godashconnvel", "permanent": true }
+  ]
+}

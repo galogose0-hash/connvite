@@ -1,0 +1,41 @@
+{
+  "connvel": [
+    {
+      "id": "u-admin-1",
+      "name": "Nadia Putri",
+      "username": "adminconnvel",
+      "email": "admin@connvel.team",
+      "password": "connvel123",
+      "role": "owner"
+    }
+  ],
+  "affiliate": [
+    {
+      "id": "u-aff-1",
+      "name": "Nadia Putri",
+      "username": "nadiasenja",
+      "email": "nadia@senjastudio.id",
+      "password": "affiliate123",
+      "role": "affiliate",
+      "slug": "senja-studio"
+    },
+    {
+      "id": "u-aff-2",
+      "name": "Anisa Rahma",
+      "username": "anisaniinvite",
+      "email": "anisa@nisainvite.id",
+      "password": "affiliate123",
+      "role": "affiliate",
+      "slug": "nisa-invite"
+    },
+    {
+      "id": "u-aff-3",
+      "name": "Raya Mahendra",
+      "username": "rayamoments",
+      "email": "raya@rayamoments.id",
+      "password": "affiliate123",
+      "role": "affiliate",
+      "slug": "raya-moments"
+    }
+  ]
+}

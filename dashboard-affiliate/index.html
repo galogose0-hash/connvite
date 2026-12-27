@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard Affiliate Connvite - Pantau komisi, pesanan, dan link toko pribadimu.">
+  <title>Dashboard Affiliate — Connvite</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body class="dash-body">
+  <section class="auth-gate" id="loginGate" data-gate="affiliate">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <img class="auth-mark" src="/assets/favicon.svg" alt="" aria-hidden="true">
+        <div><strong>Connvite</strong><small>by Connvel Team</small></div>
+      </div>
+      <span class="auth-pill">Akses Affiliate</span>
+      <h1>Masuk ke Dashboard Affiliate</h1>
+      <p class="auth-sub">Pantau pesanan, produk, dan komisi dari toko pribadimu. Masuk menggunakan akun affiliate yang sudah terdaftar.</p>
+      <form id="authForm" novalidate>
+        <div class="auth-field">
+          <label for="authEmail">Username atau Email</label>
+          <input class="auth-input" id="authEmail" name="email" type="text" autocomplete="username" placeholder="username atau email" required>
+        </div>
+        <div class="auth-field">
+          <label for="authPassword">Kata Sandi</label>
+          <div class="auth-input-wrap auth-pw-wrap">
+            <input class="auth-input" id="authPassword" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" required>
+            <button type="button" class="auth-toggle" id="authTogglePw">Tampilkan</button>
+          </div>
+        </div>
+        <button type="submit" class="auth-submit" id="authSubmit">Masuk Dashboard</button>
+        <p class="auth-error" id="authError" role="alert"></p>
+      </form>
+      <a class="auth-back" href="/">&larr; Kembali ke Beranda Connvite</a>
+    </div>
+  </section>
+  <div id="dashboardShell">
+  <header class="dash-topbar">
+    <div class="left">
+      <a class="brand" href="/">
+        <span class="brand-title"><img class="brand-icon" src="/assets/favicon.svg" alt="" aria-hidden="true"><span class="brand-name" style="font-size:24px;">Connvite</span></span>
+        <span class="brand-sub">by Connvel Team</span>
+      </a>
+      <span class="dash-badge coral">Dashboard Affiliate</span>
+    </div>
+    <div class="right">
+      <span class="auth-user-chip">Masuk sebagai <strong id="authUserName">Affiliate</strong></span>
+      <a class="btn btn-outline btn-sm" href="/store/officialstore">Lihat Store</a>
+      <a class="btn btn-primary btn-sm" id="topOpenStore" href="/store/senja-studio" target="_blank">Buka Toko Saya</a>
+      <button type="button" class="btn btn-outline btn-sm" id="logoutBtn">Keluar</button>
+    </div>
+  </header>
+
+  <div class="dash-layout">
+    <aside class="dash-sidebar">
+      <div class="dash-side-label">Menu Affiliate</div>
+      <nav class="dash-nav">
+        <button class="active" data-tab="overview">
+          <span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zM13 3h8v8h-8zM13 13h8v8h-8zM3 13h8v8H3z"/></svg></span>
+          <span>Ringkasan</span>
+        </button>
+        <button data-tab="orders">
+          <span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M6 7V6a6 6 0 1112 0v1"/><path d="M3 7h18l-1 14H4L3 7z"/></svg></span>
+          <span>Pesanan Toko</span>
+        </button>
+        <button data-tab="products">
+          <span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M12 2l9 4.5-9 4.5L3 6.5 12 2z"/><path d="M3 6.5V17.5L12 22l9-4.5V6.5"/><path d="M12 11v11"/></svg></span>
+          <span>Produk &amp; Komisi</span>
+        </button>
+        <button data-tab="withdraw">
+          <span class="nav-ic"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span>
+          <span>Withdraw Komisi</span>
+        </button>
+      </nav>
+      <div class="dash-side-label">Lainnya</div>
+      <nav class="dash-nav">
+        <a href="/">
+          <span class="nav-ic"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span>
+          <span>Beranda Connvite</span>
+        </a>
+      </nav>
+
+    </aside>
+
+    <main class="dash-main">
+      <div class="dash-header">
+        <div>
+          <p class="eyebrow">Affiliate Workspace</p>
+          <h1>Halo, <span id="affiliateName">Affiliate</span></h1>
+          <p>Pantau performa toko pribadimu dan komisi dari setiap pesanan Connvite.</p>
+        </div>
+        <div class="toolbar">
+          <label style="font-size:12px;font-weight:600;color:var(--muted);">Pilih akun simulasi:</label>
+          <select id="affiliateSelect" aria-label="Pilih affiliate"></select>
+        </div>
+      </div>
+
+      <!-- Overview Tab -->
+      <div class="tab-panel active" id="tab-overview">
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-label"><span>Pesanan Selesai</span><span class="stat-dot"></span></div>
+            <div class="stat-value" id="statCompleted">0</div>
+            <div class="stat-note">Link &amp; panduan sudah bisa dibagikan</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><span>Total Pesanan</span><span class="stat-dot" style="background:#E8CFC0;"></span></div>
+            <div class="stat-value" id="statOrders">0</div>
+            <div class="stat-note">Pesanan masuk ke slug tokomu</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><span>Total Komisi</span><span class="stat-dot" style="background:#C5CEB8;"></span></div>
+            <div class="stat-value" id="statCommission">Rp0</div>
+            <div class="stat-note">Reset tiap tanggal 01 · 00.00 WIB</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><span>Status Pencairan</span><span class="stat-dot" style="background:#F0D9CC;"></span></div>
+            <div class="stat-value" id="statPayout" style="font-size:24px;">-</div>
+            <div class="stat-note">Otomatis · min. penarikan Rp10.000</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Link Toko Pribadi</h2>
+              <p>Bagikan link ini ke calon pelanggan. Pesanan dari link ini otomatis tercatat ke tokomu.</p>
+            </div>
+          </div>
+          <div class="link-box">
+            <code id="storeLinkText">http://localhost:3000/store/slug</code>
+            <button class="btn btn-outline btn-sm" id="copyStoreLink" data-copy="">Copy Link</button>
+            <a class="btn btn-primary btn-sm" id="openStoreLink" href="#" target="_blank">Buka Toko</a>
+          </div>
+          <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="pill green" id="affiliateStatusPill">Aktif</span>
+            <span class="pill gray" id="affiliateRatePill">Komisi 15%</span>
+            <span class="pill blue" id="affiliateJoinedPill">Bergabung -</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Pesanan Terbaru</h2>
+              <p>Menampilkan pesanan yang masuk melalui toko <strong id="tableStoreName">-</strong>.</p>
+            </div>
+            <button class="btn btn-outline btn-sm" data-goto-tab="orders">Lihat Semua</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Tanggal</th>
+                  <th>Pelanggan</th>
+                  <th>Produk</th>
+                  <th>Total</th>
+                  <th>Komisi</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="recentOrdersBody">
+                <tr><td colspan="8" class="empty-state">Memuat data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders Tab -->
+      <div class="tab-panel" id="tab-orders">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Semua Pesanan Toko</h2>
+              <p>Daftar lengkap pesanan untuk slug toko <strong id="ordersSlugLabel">-</strong>.</p>
+            </div>
+            <div class="toolbar">
+              <select id="orderStatusFilter" aria-label="Filter status">
+                <option value="Semua">Semua Status</option>
+                <option value="Menunggu Pembayaran">Menunggu Pembayaran</option>
+                <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+                <option value="Diproses">Diproses</option>
+                <option value="Selesai">Selesai</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID Pesanan</th>
+                  <th>Tanggal</th>
+                  <th>Pelanggan</th>
+                  <th>Tanggal Acara</th>
+                  <th>Produk</th>
+                  <th>Total</th>
+                  <th>Komisi</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="allOrdersBody">
+                <tr><td colspan="9" class="empty-state">Memuat data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <!-- Products Tab -->
+      <div class="tab-panel" id="tab-products">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+                <h2>Pendapatan Komisi dari produk</h2>
+                <p>Total pendapatan komisi = komisi standar + komisi premium, dengan rincian (standar / premium) untuk setiap tema undangan digital Connvite.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Tema Produk</th>
+                    <th>Kategori</th>
+                    <th>Harga Jual</th>
+                    <th>Komisi / Penjualan</th>
+                    <th>Premium / Penjualan</th>
+                    <th>Komisi<br>Standart / Premium</th>
+                </tr>
+              </thead>
+              <tbody id="commissionProductsBody">
+                <tr><td colspan="6" class="empty-state">Memuat data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <!-- Withdraw Tab -->
+      <div class="tab-panel" id="tab-withdraw">
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-label"><span>Komisi Terkonfirmasi</span><span class="stat-dot" style="background:#5B6B4F;"></span></div>
+            <div class="stat-value" id="wdConfirmed">Rp0</div>
+            <div class="stat-note">Setelah admin konfirmasi bukti bayar</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><span>Sudah Ditarik</span><span class="stat-dot" style="background:#C5CEB8;"></span></div>
+            <div class="stat-value" id="wdPaid">Rp0</div>
+            <div class="stat-note">Reset tiap tanggal 01 · 00.00 WIB</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><span>Sedang Diajukan</span><span class="stat-dot" style="background:#E8CFC0;"></span></div>
+            <div class="stat-value" id="wdPending">Rp0</div>
+            <div class="stat-note">Menunggu konfirmasi Admin Utama</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label"><span>Saldo Tersedia</span><span class="stat-dot" style="background:#F0D9CC;"></span></div>
+            <div class="stat-value" id="wdAvailable">Rp0</div>
+            <div class="stat-note">Bisa diajukan (min. Rp10.000)</div>
+          </div>
+        </div>
+
+        <div class="panel-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Ajukan Tarik Komisi</h2>
+                <p>Pilih Transfer atau COD. Admin Utama akan memproses pengajuanmu.</p>
+              </div>
+            </div>
+            <form id="withdrawForm" class="mini-form" novalidate>
+              <div class="form-group">
+                <label for="wdMethod">Metode Penarikan</label>
+                <select id="wdMethod">
+                  <option value="Transfer">Transfer Bank / Wallet</option>
+                  <option value="COD">COD (Uang Tunai)</option>
+                </select>
+              </div>
+              <div id="wdTransferFields">
+                <div class="form-group">
+                  <label for="wdAccountName">Nama Nasabah</label>
+                  <input type="text" id="wdAccountName" placeholder="Nama sesuai rekening">
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="wdBank">Nama Bank / Wallet</label>
+                    <input type="text" id="wdBank" placeholder="BCA / GoPay / DANA">
+                  </div>
+                  <div class="form-group">
+                    <label for="wdAccountNumber">Nomor Rekening / Wallet</label>
+                    <input type="text" id="wdAccountNumber" placeholder="1234567890">
+                  </div>
+                </div>
+              </div>
+              <div class="form-group" id="wdCodFields" style="display:none;">
+                <label for="wdCodNote">Catatan Waktu &amp; Lokasi COD</label>
+                <textarea id="wdCodNote" rows="3" placeholder="Contoh: Besok pukul 15.00 di Jl. Melati No. 12 — konfirmasi lebih lanjut ke pihak Admin untuk memberikan Uang Tunai."></textarea>
+              </div>
+              <div class="form-group">
+                <label for="wdAmount">Jumlah yang Ditarik (Rp)</label>
+                <input type="number" id="wdAmount" min="10000" step="1000" placeholder="Minimal 10000" required>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm btn-block">Kirim Pengajuan</button>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Riwayat Pengajuan</h2>
+                <p>Status penarikan komisi toko <strong id="wdStoreLabel">-</strong> · periode <strong id="wdPeriodLabel">-</strong> (WIB)</p>
+              </div>
+            </div>
+            <div class="admin-orders-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Tanggal</th>
+                    <th>Metode</th>
+                    <th>Jumlah</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="myWithdrawalsBody">
+                  <tr><td colspan="6" class="empty-state">Belum ada pengajuan.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  </div>
+
+  <div class="admin-modal" id="affModal" role="dialog" aria-modal="true" aria-labelledby="affModalTitle">
+    <div class="admin-modal-card">
+      <div class="ip-head">
+        <div><p class="eyebrow">Dashboard Affiliate</p><h3 id="affModalTitle">Detail Pesanan</h3></div>
+        <button type="button" class="ip-close" id="affModalClose" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="ip-body" id="affModalBody"></div>
+    </div>
+  </div>
+
+  <script src="/assets/js/common.js"></script>
+  <script src="/assets/js/auth.js"></script>
+  <script src="/assets/js/image-picker.js"></script>
+  <script src="/assets/js/dashboard-affiliate.js"></script>
+</body>
+</html>

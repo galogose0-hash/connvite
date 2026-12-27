@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Connvite Store - Koleksi undangan digital elegan dari Connvel Team.">
+  <title>Connvite Store</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <div class="announce">
+    <span id="announceText">Gratis panduan personalisasi nama tamu untuk setiap pemesanan undangan digital.</span>
+    <a href="#koleksi">Lihat koleksi</a>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a class="brand" href="/" id="brandLink">
+          <span class="brand-title"><img class="brand-icon" src="/assets/favicon.svg" alt="" aria-hidden="true"><span class="brand-name" id="brandName">Connvite</span></span>
+          <span class="brand-sub" id="brandSub">by Connvel Team</span>
+        </a>
+        <div class="nav-links">
+          <a href="#koleksi">Koleksi</a>
+          <a href="#kategori">Kategori Acara</a>
+          <a href="#best-seller">Best Sellers</a>
+          <a href="/">Tentang Connvite</a>
+        </div>
+        <div class="nav-actions">
+          <div class="search-bar hide-mobile" style="margin-right:4px;">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="text" id="searchInput" placeholder="Cari tema undangan..." aria-label="Cari produk">
+          </div>
+          <button class="cart-fab" id="cartBtn" aria-label="Buka keranjang">
+            <svg viewBox="0 0 24 24"><path d="M6 8V6a6 6 0 1112 0v2"/><path d="M3 8h18l-1 13H4L3 8z"/></svg>
+            <span class="cart-count" id="cartCount" data-count="0">0</span>
+          </button>
+          <button class="hamburger" data-menu-toggle aria-label="Buka menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+      <div class="mobile-menu" data-mobile-menu>
+        <div style="padding: 10px 0 6px;">
+          <div class="search-bar">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="text" id="searchInputMobile" placeholder="Cari tema undangan..." aria-label="Cari produk">
+          </div>
+        </div>
+        <a href="#koleksi">Koleksi</a>
+        <a href="#kategori">Kategori Acara</a>
+        <a href="#best-seller">Best Sellers</a>
+        <a href="/">Tentang Connvite</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="storeMain">
+    <!-- Store Hero -->
+    <section class="hero store-hero">
+      <div class="container">
+        <div class="hero-card" id="heroCard">
+          <div class="hero-overlay" aria-hidden="true"></div>
+          <div class="hero-content">
+            <div class="store-identity">
+              <div class="store-avatar" id="storeAvatar">C</div>
+              <div class="store-id-text">
+                <span id="storeLabel">Official Store</span>
+                <strong id="storeName">Connvite Official Store</strong>
+              </div>
+              <span class="affiliate-pill" id="storePill" style="display:none;"></span>
+            </div>
+            <p class="hero-badge"><span class="dot"></span><span id="heroBadgeText">Koleksi Undangan Digital Connvite</span></p>
+            <h1 class="hero-title" id="heroTitle">Bagikan kabar bahagia dengan cara yang <span class="italic">lebih indah.</span></h1>
+            <p class="hero-desc" id="heroDesc">Pilih tema undangan digital favoritmu, personalisasi detail acara, dan sebarkan ke tamu dengan mudah. Dibuat hangat oleh Connvel Team.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#koleksi">Lihat Koleksi Tema</a>
+              <a class="btn btn-outline" href="#kategori">Pilih Berdasarkan Acara</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust badges -->
+    <section class="trust-strip">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+            </div>
+            <div>
+              <h4>Pengerjaan Cepat</h4>
+              <p>Undangan siap dibagikan dalam waktu singkat.</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24"><path d="M20 12v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8"/><path d="M15 22v-4a3 3 0 00-6 0v4"/><path d="M2 12l10-9 10 9"/></svg>
+            </div>
+            <div>
+              <h4>Fitur RSVP &amp; Amplop Digital</h4>
+              <p>Memudahkan tamu konfirmasi &amp; kirim hadiah.</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4v5h.582m14.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-13.357 2m13.357-2H15"/></svg>
+            </div>
+            <div>
+              <h4>Bebas Revisi</h4>
+              <p>Sesuaikan detail acara sampai pas dan nyaman.</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V7l-8-4-8 4v5c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-5"/></svg>
+            </div>
+            <div>
+              <h4>Garansi Aktif</h4>
+              <p>Link undangan aktif dan didampingi tim Connvel.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Koleksi -->
+    <section class="section" id="koleksi">
+      <div class="container">
+        <div class="section-head row">
+          <div>
+            <p class="eyebrow">Koleksi Tema Undangan</p>
+            <h2 class="section-title">Pilih gaya yang <span class="serif-italic">paling kamu suka.</span></h2>
+            <p class="section-desc">Tema undangan digital yang bisa dipersonalisasi untuk berbagai momen spesial.</p>
+          </div>
+          <div class="cat-dropdown" id="categoryDropdown">
+            <span class="cat-label" id="categoryLabel">Kategori Acara</span>
+            <button type="button" class="cat-trigger" id="catTrigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="catOptions" aria-labelledby="categoryLabel catTriggerText">
+              <span class="cat-trigger-icon" id="catTriggerIcon" aria-hidden="true"></span>
+              <span class="cat-trigger-text" id="catTriggerText">Semua Acara</span>
+              <svg class="cat-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="cat-panel" id="catListbox" aria-labelledby="categoryLabel">
+              <div class="cat-options" id="catOptions" role="listbox" aria-labelledby="categoryLabel" tabindex="-1"></div>
+            </div>
+          </div>
+        </div>
+        <p class="filter-result-count" id="filterResultCount" aria-live="polite"></p>
+        <div class="product-grid four" id="productGrid">
+          <!-- products rendered by JS -->
+        </div>
+        <div id="emptyProducts" class="empty-state" style="display:none;">Tidak ada tema yang cocok dengan pencarianmu.</div>
+        <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+          <button class="btn btn-outline" id="loadMoreBtn" type="button">Lihat Lebih Banyak</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Story banner -->
+    <section class="section" style="padding-top: 10px; padding-bottom: 30px;">
+      <div class="container">
+        <div class="story-banner">
+          <div class="story-copy">
+            <p class="eyebrow">Lebih dari sekadar undangan</p>
+            <h2 class="section-title">Setiap detail menceritakan kisah <span class="serif-italic">kalian.</span></h2>
+            <p class="section-desc">Dari nama tamu, galeri foto, hingga amplop digital &mdash; Connvite merangkai semuanya dalam satu tautan cantik yang mudah dibagikan ke orang-orang terdekat.</p>
+            <div>
+              <a class="btn btn-primary" href="#kategori">Pilih Kategori Acara</a>
+            </div>
+          </div>
+          <div class="story-visual">
+            <div class="story-mockup">
+              <p class="sm-label">The Wedding Of</p>
+              <div class="sm-names">Rani <span>&amp;</span> Fajar</div>
+              <p class="sm-date">Minggu, 21 Juni 2026</p>
+            </div>
+            <div class="story-tag">
+              <strong>Personalisasi nama tamu</strong>
+              <span>Bikin undangan terasa lebih personal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Kategori / Occasion -->
+    <section class="section" id="kategori">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow">Pilih Berdasarkan Acara</p>
+          <h2 class="section-title">Ada tema untuk setiap <span class="serif-italic">perayaan.</span></h2>
+          <p class="section-desc">Klik kategori untuk memfilter koleksi undangan sesuai momenmu.</p>
+        </div>
+        <div class="occasion-grid" id="occasionGrid">
+          <div class="occasion-card" data-filter="Pernikahan">
+            <div class="occasion-circle">
+              <svg viewBox="0 0 24 24"><path d="M20.8 8.6a4.5 4.5 0 00-7.8-3L12 6.6l-1-1a4.5 4.5 0 00-7.8 3c0 1.5.7 2.9 1.8 3.8L12 19l7-6.6c1.1-.9 1.8-2.3 1.8-3.8z"/></svg>
+            </div>
+            <h4>Pernikahan</h4>
+            <p>Wedding invitation</p>
+          </div>
+          <div class="occasion-card" data-filter="Lamaran">
+            <div class="occasion-circle">
+              <svg viewBox="0 0 24 24"><path d="M12 21l-1.5-1.4C5 14.5 2 11.8 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.3-3 6-8.5 11.1L12 21z"/><path d="M8 8h2l2 3 2-3h2"/></svg>
+            </div>
+            <h4>Lamaran</h4>
+            <p>Engagement</p>
+          </div>
+          <div class="occasion-card" data-filter="Khitanan">
+            <div class="occasion-circle">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-1a7 7 0 0114 0v1"/><path d="M8 13l4 2 4-2"/></svg>
+            </div>
+            <h4>Khitanan</h4>
+            <p>Syukuran khitan</p>
+          </div>
+          <div class="occasion-card" data-filter="Ulang Tahun">
+            <div class="occasion-circle">
+              <svg viewBox="0 0 24 24"><path d="M12 6v-2M12 4c-.8 0-1.5-.7-1.5-1.5S11.2 1 12 1s1.5.7 1.5 1.5S12.8 4 12 4z"/><path d="M5 10h14v10a1 1 0 01-1 1H6a1 1 0 01-1-1V10z"/><path d="M3 10h18"/></svg>
+            </div>
+            <h4>Ulang Tahun</h4>
+            <p>Birthday party</p>
+          </div>
+          <div class="occasion-card" data-filter="Aqiqah">
+            <div class="occasion-circle">
+              <svg viewBox="0 0 24 24"><path d="M12 3c-4.5 0-8 3.2-8 7.5 0 2.6 1.3 4.9 3.5 6.3V21l4.5-2 4.5 2v-4.2c2.2-1.4 3.5-3.7 3.5-6.3C20 6.2 16.5 3 12 3z"/><path d="M9 10h6M12 7v6"/></svg>
+            </div>
+            <h4>Aqiqah</h4>
+            <p>Syukuran kelahiran</p>
+          </div>
+          <div class="occasion-card" data-filter="Wisuda">
+            <div class="occasion-circle">
+              <svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v4c0 1.7 2.7 3 6 3s6-1.3 6-3v-4"/></svg>
+            </div>
+            <h4>Wisuda</h4>
+            <p>Graduation</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promo Banner -->
+    <section class="section" style="padding-top: 30px; padding-bottom: 30px;">
+      <div class="container">
+        <div class="promo-banner">
+          <div>
+            <p class="eyebrow" style="color:#DCE4D4;">Dapatkan Kabar Terbaru</p>
+            <h3>Dapatkan info tema baru &amp; penawaran Connvite.</h3>
+            <p>Masukkan emailmu untuk menerima kabar koleksi terbaru dari Connvel Team.</p>
+          </div>
+          <div class="promo-actions">
+            <form class="input-inline" id="newsletterForm">
+              <input type="email" id="newsletterEmail" placeholder="Masukkan email kamu" aria-label="Email">
+              <button type="submit" class="btn btn-white">Kirim</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Best Seller -->
+    <section class="section" id="best-seller">
+      <div class="container">
+        <div class="section-head row">
+          <div>
+            <p class="eyebrow">Best Sellers</p>
+            <h2 class="section-title">Paling banyak <span class="serif-italic">dipilih.</span></h2>
+            <p class="section-desc">Tema undangan digital favorit pelanggan Connvite.</p>
+          </div>
+          <div class="bs-head-actions">
+            <a class="btn btn-outline btn-sm hide-mobile" href="#koleksi">Lihat Semua Tema</a>
+            <div class="bs-nav hide-mobile">
+              <button class="bs-nav-btn" id="bsPrev" aria-label="Sebelumnya" type="button"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+              <button class="bs-nav-btn" id="bsNext" aria-label="Berikutnya" type="button"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="bs-carousel" id="bestSellerCarousel" aria-label="Koleksi best seller">
+          <div class="bs-viewport" id="bsViewport">
+            <div class="bs-track" id="bestSellerTrack">
+              <!-- best sellers rendered by JS -->
+            </div>
+          </div>
+        </div>
+        <div class="bs-dots" id="bsDots" aria-label="Pilih produk best seller"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Not Found (shown by JS when slug invalid) -->
+  <section class="not-found" id="notFoundSection" style="display:none;">
+    <div class="container">
+      <div class="not-found-card">
+        <div class="nf-icon">?</div>
+        <p class="eyebrow">Toko Tidak Ditemukan</p>
+        <h1>Slug toko ini tidak tersedia.</h1>
+        <p>Halaman toko yang kamu cari belum terdaftar di Connvite. Coba kunjungi Official Store atau gunakan link toko affiliate yang valid.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/store/officialstore">Ke Official Store</a>
+          <a class="btn btn-outline" href="/">Kembali ke Beranda</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; 2026 Connvite by Connvel Team. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="/">Home</a>
+          <a href="/store/officialstore">Official Store</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- Product Detail Modal -->
+  <div class="modal" id="productModal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="modal-close" data-close-product aria-label="Tutup">&times;</button>
+      <div class="modal-body">
+        <div class="modal-grid">
+          <div class="modal-preview thumb-art tone-sage" id="modalPreview">
+            <div class="mini-invite" style="max-width:260px; padding: 36px 24px;">
+              <p class="mi-label">Undangan Digital</p>
+              <div class="mi-name" id="modalPreviewName">Tema <em>&amp;</em> Undangan</div>
+              <div class="mi-line"></div>
+              <p class="mi-cat" id="modalPreviewCat">Kategori</p>
+            </div>
+          </div>
+          <div class="modal-detail">
+            <span class="modal-cat" id="modalCat">Kategori</span>
+            <h2 id="modalName">Nama Produk</h2>
+            <div class="modal-price" id="modalPrice">Rp0 <small id="modalOriginal"></small></div>
+            <p class="modal-desc" id="modalDesc"></p>
+            <div style="margin-bottom:10px;font-size:12px;font-weight:700;color:#7A8275;letter-spacing:.06em;text-transform:uppercase;">Fitur termasuk</div>
+            <div class="feature-tags" id="modalFeatures"></div>
+            <div class="package-title">Pilih Paket Undangan</div>
+            <div class="package-options" id="packageOptions">
+              <label class="package-option active" data-package="standar">
+                <input type="radio" name="invitePackage" value="standar" checked>
+                <span class="pkg-body">
+                  <span class="pkg-head">
+                    <strong>Undangan Paket Standar</strong>
+                    <span class="pkg-price" id="pkgStandarPrice"></span>
+                  </span>
+                  <span class="pkg-desc" id="pkgStandarFeatures">Edit Nama Tamu Undangan</span>
+                </span>
+              </label>
+              <label class="package-option" id="premiumPackageOption" data-package="premium">
+                <input type="radio" name="invitePackage" value="premium">
+                <span class="pkg-body">
+                  <span class="pkg-head">
+                    <strong>Undangan Paket Premium</strong>
+                    <span class="pkg-price" id="pkgPremiumPrice"></span>
+                  </span>
+                  <span class="pkg-desc" id="pkgPremiumFeatures">Dapat Custom : Nama Mempelai, Foto Kedua Mempelai, Informasi Mempelai, Kisah Mempelai, Event dan maps, Album, Wedding Gift, dll</span>
+                </span>
+              </label>
+            </div>
+            <div class="modal-actions">
+              <button class="btn btn-primary" id="modalAddCart">Tambah ke Keranjang</button>
+              <button class="btn btn-outline" id="modalOrderNow">Pesan Sekarang</button>
+              <button type="button" class="btn btn-outline" id="modalPreviewBtn">Preview</button>
+            </div>
+            <p class="form-note" style="margin-top:16px;">*Harga menyesuaikan paket yang dipilih. Pemesanan diproses oleh tim Connvel setelah checkout.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal" aria-hidden="true">
+    <div class="modal-panel sm">
+      <button class="modal-close" data-close-checkout aria-label="Tutup">&times;</button>
+      <div class="modal-body">
+        <p class="eyebrow">Checkout Pesanan</p>
+        <h2 class="section-title" style="font-size:30px; margin-bottom:6px;">Lengkapi data <span class="serif-italic">pesananmu.</span></h2>
+        <p class="section-desc" style="font-size:14px; margin-bottom:20px;">Lengkapi data berikut agar pesananmu dapat diproses oleh tim Connvel.</p>
+        <div id="checkoutSummary" style="background:#F8F7F5;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:20px;font-size:14px;"></div>
+        <form id="checkoutForm" novalidate>
+          <div class="form-group">
+            <label for="orderName">Nama Pemesan / Nama Pasangan</label>
+            <input type="text" id="orderName" placeholder="Contoh: Alya & Dimas" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="orderWhatsApp">Nomor WhatsApp</label>
+              <input type="tel" id="orderWhatsApp" placeholder="08xxxxxxxxxx" required>
+            </div>
+            <div class="form-group">
+              <label for="orderEventDate">Tanggal Acara</label>
+              <input type="date" id="orderEventDate" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="orderNote">Catatan (opsional)</label>
+            <textarea id="orderNote" placeholder="Contoh: tema warna sage, request musik..."></textarea>
+          </div>
+          <input type="hidden" id="orderStoreSlug">
+          <button type="submit" class="btn btn-primary btn-block">Konfirmasi Pesanan</button>
+          <p class="form-note">Dengan konfirmasi, pesanan simulasi akan masuk ke dashboard Connvel dan (jika berasal dari toko affiliate) ke dashboard affiliate terkait.</p>
+        </form>
+        <div id="checkoutPayment" style="display:none;">
+          <p class="eyebrow">Pembayaran</p>
+          <h3 style="font-family:'Fraunces',serif;font-size:24px;margin-bottom:6px;">Transfer ke salah satu rekening berikut</h3>
+          <p class="section-desc" style="font-size:13px;margin-bottom:16px;">Pilih metode, salin nomor bila perlu, lalu konfirmasi melalui WhatsApp.</p>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px;">
+            <div class="pay-option" data-pay-method="SeaBank" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#FAF6F2;">
+              <div><div style="font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#A0604A;font-weight:700;">Transfer SeaBank</div><div style="font-size:16px;font-weight:700;letter-spacing:.03em;">901739551116</div></div>
+              <button type="button" class="btn btn-outline btn-sm" data-copy="901739551116">Copy</button>
+            </div>
+            <div class="pay-option" data-pay-method="OVO Tabungan/Wallet" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#FAF6F2;">
+              <div><div style="font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#A0604A;font-weight:700;">OVO Tabungan/Wallet</div><div style="font-size:16px;font-weight:700;letter-spacing:.03em;">030040038025</div></div>
+              <button type="button" class="btn btn-outline btn-sm" data-copy="030040038025">Copy</button>
+            </div>
+            <div class="pay-option" data-pay-method="QRIS" style="padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#FAF6F2;">
+              <div style="font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#A0604A;font-weight:700;margin-bottom:10px;">QRIS Connvel</div>
+              <img src="/assets/images/qris-connvel-c.jpeg" alt="QRIS Connvel" style="display:block;max-width:200px;max-height:220px;width:auto;height:auto;border-radius:10px;border:1px solid #E6DDD5;">
+            </div>
+          </div>
+          <p class="form-note" style="margin-bottom:14px;">Harap sertakan bukti pembayaran berupa foto transaksi/struk agar produk dapat segera diproses.</p>
+          <p id="checkoutWaWarning" style="display:none;font-size:12px;color:#B85C4A;margin-bottom:12px;"></p>
+          <a class="btn btn-primary btn-block" id="checkoutWaBtn" target="_blank" rel="noopener">Konfirmasi Pembayaran via WhatsApp</a>
+          <button type="button" class="btn btn-outline btn-sm btn-block" id="checkoutEditBtn" style="margin-top:10px;">Ubah Data Pesanan</button>
+        </div>
+        <div id="checkoutSuccess" style="display:none; text-align:center; padding:20px 0 10px;">
+          <div style="width:64px;height:64px;border-radius:50%;background:var(--sage-pale);color:var(--sage);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:28px;">&#10003;</div>
+          <h3 style="font-family:'Fraunces',serif;font-size:26px;margin-bottom:8px;">Pesanan tercatat!</h3>
+          <p style="color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:10px;">Terima kasih. Pesananmu berstatus <strong>Menunggu Pembayaran</strong>. Mitra akan mengirim foto struk transaksi melalui Dashboard Affiliate untuk diverifikasi tim Connvel.</p>
+          <p id="checkoutOrderId" style="font-size:13px;color:var(--sage);font-weight:700;margin-bottom:20px;"></p>
+          <button class="btn btn-primary btn-sm" data-close-checkout>Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-panel" aria-label="Keranjang belanja">
+      <div class="cart-header">
+        <h3>Keranjang</h3>
+        <button class="cart-close" id="cartClose" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <!-- items rendered by JS -->
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <span>Total</span>
+          <strong id="cartTotal">Rp0</strong>
+        </div>
+        <button class="btn btn-primary btn-block" id="cartCheckoutBtn">Lanjut ke Checkout</button>
+        <p class="cart-note">Keranjang ini khusus untuk toko <strong id="cartStoreLabel">ini</strong> dan tidak bercampur dengan toko lain.</p>
+      </div>
+    </aside>
+  </div>
+
+  <script src="/assets/js/common.js"></script>
+  <script src="/assets/js/store.js"></script>
+</body>
+</html>

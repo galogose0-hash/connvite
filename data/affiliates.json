@@ -1,0 +1,41 @@
+[
+  {
+    "id": "a1",
+    "name": "Senja Studio",
+    "owner": "Nadia Putri",
+    "slug": "senja-studio",
+    "phone": "0812-3456-7801",
+    "joined": "2026-01-12",
+    "status": "active",
+    "commissionRate": 0.09,
+    "totalClicks": 1240,
+    "payoutStatus": "Siap Cair",
+    "bio": "Mitra kreatif yang fokus membantu calon pengantin menemukan undangan digital terbaik."
+  },
+  {
+    "id": "a2",
+    "name": "Nisa Invite",
+    "owner": "Anisa Rahma",
+    "slug": "nisa-invite",
+    "phone": "0813-9988-2201",
+    "joined": "2026-02-03",
+    "status": "active",
+    "commissionRate": 0.09,
+    "totalClicks": 860,
+    "payoutStatus": "Diproses",
+    "bio": "Berbagi rekomendasi undangan digital cantik untuk momen spesialmu."
+  },
+  {
+    "id": "a3",
+    "name": "Raya Moments",
+    "owner": "Raya Mahendra",
+    "slug": "raya-moments",
+    "phone": "0812-7700-4412",
+    "joined": "2026-03-18",
+    "status": "pending",
+    "commissionRate": 0.12,
+    "totalClicks": 120,
+    "payoutStatus": "Menunggu",
+    "bio": "Kurasi tema undangan digital modern untuk berbagai acara."
+  }
+]

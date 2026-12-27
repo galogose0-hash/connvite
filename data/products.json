@@ -1,0 +1,338 @@
+[
+  {
+    "id": "p1",
+    "name": "Sage Botanica",
+    "category": "Pernikahan",
+    "price": 149000,
+    "originalPrice": 199000,
+    "rating": 4.9,
+    "sold": 128,
+    "badge": "Best Seller",
+    "description": "Tema pernikahan botani elegan dengan palet sage dan krem. Dilengkapi RSVP, amplop digital, galeri foto, dan musik latar.",
+    "features": [
+      "RSVP & Buku Tamu",
+      "Amplop Digital",
+      "Galeri Foto",
+      "Musik Latar",
+      "Hitung Mundur",
+      "Custom Nama Tamu"
+    ],
+    "previewTone": "sage",
+    "premiumPrice": 219000
+  },
+  {
+    "id": "p2",
+    "name": "Blush Peony",
+    "category": "Pernikahan",
+    "price": 169000,
+    "originalPrice": 229000,
+    "rating": 4.8,
+    "sold": 96,
+    "badge": "Favorit",
+    "description": "Nuansa peach lembut dengan sentuhan floral romantis. Cocok untuk pernikahan intimate yang hangat dan berkesan.",
+    "features": [
+      "RSVP & Buku Tamu",
+      "Amplop Digital",
+      "Love Story",
+      "Galeri Foto",
+      "Navigasi Lokasi",
+      "Custom Nama Tamu"
+    ],
+    "previewTone": "peach",
+    "premiumPrice": 239000
+  },
+  {
+    "id": "p3",
+    "name": "Olive Minimal",
+    "category": "Lamaran",
+    "price": 99000,
+    "originalPrice": 129000,
+    "rating": 4.9,
+    "sold": 74,
+    "badge": "Hemat",
+    "description": "Desain minimalis modern dengan aksen hijau olive. Ringkas, bersih, dan tetap berkelas untuk momen lamaran.",
+    "features": [
+      "Detail Acara",
+      "Amplop Digital",
+      "Galeri Foto",
+      "Navigasi Lokasi",
+      "Hitung Mundur",
+      "Custom Nama Tamu"
+    ],
+    "previewTone": "olive",
+    "premiumPrice": 159000
+  },
+  {
+    "id": "p4",
+    "name": "Terracotta Bloom",
+    "category": "Pernikahan",
+    "price": 179000,
+    "originalPrice": 239000,
+    "rating": 5,
+    "sold": 152,
+    "badge": "Best Seller",
+    "description": "Perpaduan terracotta hangat dan krem dengan tipografi editorial. Premium untuk perayaan paling spesial.",
+    "features": [
+      "RSVP & Buku Tamu",
+      "Amplop Digital",
+      "Love Story",
+      "Galeri Foto",
+      "Dress Code",
+      "Custom Nama Tamu"
+    ],
+    "previewTone": "terra",
+    "premiumPrice": 259000
+  },
+  {
+    "id": "p5",
+    "name": "Little Khitan",
+    "category": "Khitanan",
+    "price": 89000,
+    "originalPrice": 119000,
+    "rating": 4.7,
+    "sold": 53,
+    "badge": "Baru",
+    "description": "Tema ceria namun tetap sopan untuk acara khitanan. Mudah dibagikan ke keluarga lewat WhatsApp.",
+    "features": [
+      "Detail Acara",
+      "Galeri Foto",
+      "Navigasi Lokasi",
+      "Hitung Mundur",
+      "Musik Latar",
+      "Custom Nama Tamu"
+    ],
+    "previewTone": "mint",
+    "premiumPrice": 149000
+  },
+  {
+    "id": "p6",
+    "name": "Sweet Seventeen",
+    "category": "Ulang Tahun",
+    "price": 79000,
+    "originalPrice": 99000,
+    "rating": 4.8,
+    "sold": 61,
+    "badge": "Populer",
+    "description": "Undangan ulang tahun manis dengan nuansa peach dan coral. Fun, fresh, dan mudah dipersonalisasi.",
+    "features": [
+      "Detail Acara",
+      "Galeri Foto",
+      "RSVP",
+      "Musik Latar",
+      "Hitung Mundur",
+      "Custom Nama Tamu"
+    ],
+    "previewTone": "coral",
+    "premiumPrice": 139000
+  },
+  {
+    "id": "p7",
+    "name": "Aqiqah Blessing",
+    "category": "Aqiqah",
+    "price": 85000,
+    "originalPrice": 109000,
+    "rating": 4.9,
+    "sold": 47,
+    "badge": "Hangat",
+    "description": "Desain lembut penuh doa untuk acara aqiqah buah hati. Tampil hangat dan penuh makna.",
+    "features": [
+      "Detail Acara",
+      "Galeri Foto",
+      "Navigasi Lokasi",
+      "Doa & Ucapan",
+      "Hitung Mundur",
+      "Custom Nama Tamu"
+    ],
+    "previewTone": "cream",
+    "premiumPrice": 145000
+  },
+  {
+    "id": "p8",
+    "name": "Grad Garden",
+    "category": "Wisuda",
+    "price": 69000,
+    "originalPrice": 89000,
+    "rating": 4.7,
+    "sold": 39,
+    "badge": "Baru",
+    "description": "Rayakan kelulusan dengan undangan digital fresh bernuansa garden. Simpel, ceria, dan berkesan.",
+    "features": [
+      "Detail Acara",
+      "Galeri Foto",
+      "RSVP",
+      "Navigasi Lokasi",
+      "Musik Latar",
+      "Custom Nama Tamu"
+    ],
+    "previewTone": "leaf",
+    "premiumPrice": 129000
+  },
+  {
+    "id": "p9",
+    "name": "Ivory Eucalyptus",
+    "category": "Pernikahan",
+    "price": 159000,
+    "originalPrice": 209000,
+    "premiumPrice": 229000,
+    "rating": 4.9,
+    "sold": 88,
+    "badge": "Populer",
+    "description": "Perpaduan krem gading dan eucalyptus yang tenang, dengan tipografi editorial yang lembut.",
+    "features": [
+      "RSVP & Buku Tamu",
+      "Amplop Digital",
+      "Love Story",
+      "Galeri Foto",
+      "Musik Latar",
+      "Custom Nama Tamu"
+    ],
+    "previewTone": "olive"
+  },
+  {
+    "id": "p10",
+    "name": "Cream Floral",
+    "category": "Pernikahan",
+    "price": 189000,
+    "originalPrice": 249000,
+    "premiumPrice": 269000,
+    "rating": 4.8,
+    "sold": 64,
+    "badge": "Baru",
+    "description": "Tema floral klasik berwarna krem hangat, cocok untuk pernikahan garden yang romantis.",
+    "features": [
+      "RSVP & Buku Tamu",
+      "Amplop Digital",
+      "Galeri Foto",
+      "Dress Code",
+      "Navigasi Lokasi",
+      "Custom Nama Tamu"
+    ],
+    "previewTone": "cream"
+  },
+  {
+    "id": "p11",
+    "name": "Amber Vow",
+    "category": "Lamaran",
+    "price": 109000,
+    "originalPrice": 139000,
+    "premiumPrice": 169000,
+    "rating": 4.9,
+    "sold": 51,
+    "badge": "Favorit",
+    "description": "Nuansa amber hangat untuk momen lamaran yang intimate dan penuh makna.",
+    "features": [
+      "Detail Acara",
+      "Amplop Digital",
+      "Galeri Foto",
+      "Hitung Mundur",
+      "Navigasi Lokasi",
+      "Custom Nama Tamu"
+    ],
+    "previewTone": "terra"
+  },
+  {
+    "id": "p12",
+    "name": "Little Celebration",
+    "category": "Khitanan",
+    "price": 95000,
+    "originalPrice": 125000,
+    "premiumPrice": 155000,
+    "rating": 4.7,
+    "sold": 42,
+    "badge": "Hangat",
+    "description": "Desain ceria dan rapi untuk syukuran khitanan, mudah dibagikan ke seluruh keluarga.",
+    "features": [
+      "Detail Acara",
+      "Galeri Foto",
+      "Navigasi Lokasi",
+      "Doa & Ucapan",
+      "Musik Latar",
+      "Custom Nama Tamu"
+    ],
+    "previewTone": "mint"
+  },
+  {
+    "id": "p13",
+    "name": "Peach Confetti",
+    "category": "Ulang Tahun",
+    "price": 85000,
+    "originalPrice": 109000,
+    "premiumPrice": 145000,
+    "rating": 4.8,
+    "sold": 58,
+    "badge": "Baru",
+    "description": "Undangan ulang tahun penuh warna peach dengan kesan playful namun tetap elegan.",
+    "features": [
+      "Detail Acara",
+      "RSVP",
+      "Galeri Foto",
+      "Musik Latar",
+      "Hitung Mundur",
+      "Custom Nama Tamu"
+    ],
+    "previewTone": "coral"
+  },
+  {
+    "id": "p14",
+    "name": "Blessed Little One",
+    "category": "Aqiqah",
+    "price": 92000,
+    "originalPrice": 119000,
+    "premiumPrice": 152000,
+    "rating": 4.9,
+    "sold": 36,
+    "badge": "Favorit",
+    "description": "Tema lembut bernuansa hijau muda untuk menyambut kehadiran buah hati.",
+    "features": [
+      "Detail Acara",
+      "Galeri Foto",
+      "Doa & Ucapan",
+      "Navigasi Lokasi",
+      "Musik Latar",
+      "Custom Nama Tamu"
+    ],
+    "previewTone": "leaf"
+  },
+  {
+    "id": "p15",
+    "name": "Sage Graduate",
+    "category": "Wisuda",
+    "price": 75000,
+    "originalPrice": 99000,
+    "premiumPrice": 135000,
+    "rating": 4.7,
+    "sold": 29,
+    "badge": "Baru",
+    "description": "Undangan wisuda simpel dengan aksen sage yang segar untuk berbagi kabar kelulusan.",
+    "features": [
+      "Detail Acara",
+      "Galeri Foto",
+      "RSVP",
+      "Navigasi Lokasi",
+      "Hitung Mundur",
+      "Custom Nama Tamu"
+    ],
+    "previewTone": "sage"
+  },
+  {
+    "id": "p16",
+    "name": "Rose Garden",
+    "category": "Pernikahan",
+    "price": 199000,
+    "originalPrice": 259000,
+    "premiumPrice": 279000,
+    "rating": 5,
+    "sold": 112,
+    "badge": "Best Seller",
+    "description": "Tema taman mawar dengan detail botani halus untuk pernikahan yang mewah dan hangat.",
+    "features": [
+      "RSVP & Buku Tamu",
+      "Amplop Digital",
+      "Love Story",
+      "Galeri Foto",
+      "Dress Code",
+      "Custom Nama Tamu"
+    ],
+    "previewTone": "peach"
+  }
+]
