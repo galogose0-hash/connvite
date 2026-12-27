@@ -380,7 +380,7 @@ window.Connvite = (() => {
     const state = await pullState(false);
     if (state) {
       const toSeed = SHARED_KEYS.filter(k => !(k in state) && localStorage.getItem(k) !== null);
-      await Promise.all(toSeed.map(pushKey));
+      for (const k of toSeed) await pushKey(k);
     }
     setInterval(() => {
       if (document.visibilityState === 'visible') pullState();
