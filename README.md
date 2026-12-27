@@ -22,10 +22,10 @@ Project ini disiapkan untuk Vercel:
 1. Push repo ini ke GitHub.
 2. Di Vercel: **Add New Project** → import repo ini (Application Preset: *Other*, tidak perlu build command).
 3. Buat Blob store dengan **Access: Private**: Vercel Dashboard → **Storage** → **Create** → **Blob** → pilih *Private* → hubungkan ke project.
-   - Ini otomatis menambahkan env var `BLOB_READ_WRITE_TOKEN` (atau OIDC di Vercel).
+   - Tidak perlu menambah env var manual: Vercel otomatis menyediakan `BLOB_STORE_ID` + OIDC (atau centang **Add a read-write token env var to this connection** untuk `BLOB_READ_WRITE_TOKEN`).
 4. Deploy / Redeploy.
 
 ### Catatan
-- Tanpa Blob (local dev), API fallback ke file `data/registered-affiliates.json`.
+- Kode mendukung OIDC maupun `BLOB_READ_WRITE_TOKEN`; di local tanpa keduanya, API fallback ke file `data/registered-affiliates.json`.
 - Di Vercel, filesystem bersifat read-only & ephemeral, sehingga slug affiliate **wajib** disimpan ke Blob (bukan file).
 - Data katalog/produk tetap bersumber dari `data/*.json` di repo. Untuk CRUD dinamis penuh, pindahkan juga data tersebut ke Blob/KV/DB.
