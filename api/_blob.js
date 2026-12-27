@@ -1,26 +1,31 @@
-const { list, put } = require('@vercel/blob');
+const { get, put } = require('@vercel/blob');
 
 const REG_KEY = 'connvite/registered-affiliates.json';
 
+function hasBlob() {
+  return Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.VERCEL_OIDC_TOKEN || process.env.VERCEL);
+}
+
+function blobOptions(extra = {}) {
+  return process.env.BLOB_READ_WRITE_TOKEN
+    ? { ...extra, token: process.env.BLOB_READ_WRITE_TOKEN }
+    : extra;
+}
+
 async function readRegisteredSlugs() {
-  // Try Blob first (production / when token is configured)
-  if (process.env.BLOB_READ_WRITE_TOKEN) {
+  if (hasBlob()) {
     try {
-      const { blobs } = await list({ prefix: 'connvite/registered-affiliates', token: process.env.BLOB_READ_WRITE_TOKEN });
-      const match = blobs.find(b => b.pathname === REG_KEY) || blobs[0];
-      if (match) {
-        const res = await fetch(match.url, { cache: 'no-store' });
-        if (res.ok) {
-          const data = await res.json();
-          return Array.isArray(data) ? data : [];
-        }
+      const result = await get(REG_KEY, blobOptions({ access: 'private', useCache: false }));
+      if (result && result.stream) {
+        const text = await new Response(result.stream).text();
+        const data = JSON.parse(text);
+        return Array.isArray(data) ? data : [];
       }
       return [];
     } catch (e) {
-      // fall through to local fallback
+      console.error('blob read error', e);
     }
   }
-  // Local fallback (dev / no blob token)
   try {
     const fs = require('fs');
     const path = require('path');
@@ -33,22 +38,20 @@ async function readRegisteredSlugs() {
 
 async function writeRegisteredSlugs(slugs) {
   const clean = [...new Set((Array.isArray(slugs) ? slugs : []).filter(s => typeof s === 'string' && /^[a-z0-9-]+$/.test(s)))];
-  if (!process.env.BLOB_READ_WRITE_TOKEN) {
-    // Local dev fallback
+  if (!hasBlob()) {
     const fs = require('fs');
     const path = require('path');
     const p = path.join(process.cwd(), 'data', 'registered-affiliates.json');
     fs.writeFileSync(p, JSON.stringify(clean, null, 2), 'utf8');
     return { ok: true, count: clean.length, storage: 'local' };
   }
-  await put(REG_KEY, JSON.stringify(clean), {
-    access: 'public',
+  await put(REG_KEY, JSON.stringify(clean), blobOptions({
+    access: 'private',
     contentType: 'application/json',
     addRandomSuffix: false,
     allowOverwrite: true,
-    token: process.env.BLOB_READ_WRITE_TOKEN,
-  });
-  return { ok: true, count: clean.length, storage: 'blob' };
+  }));
+  return { ok: true, count: clean.length, storage: 'blob-private' };
 }
 
 module.exports = { readRegisteredSlugs, writeRegisteredSlugs };
