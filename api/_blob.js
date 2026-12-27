@@ -1,4 +1,4 @@
-﻿const { list, put } = require('@vercel/blob');
+const { list, put } = require('@vercel/blob');
 
 const REG_KEY = 'connvite/registered-affiliates.json';
 

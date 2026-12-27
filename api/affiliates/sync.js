@@ -1,4 +1,4 @@
-﻿const { readRegisteredSlugs, writeRegisteredSlugs } = require('./_blob');
+const { readRegisteredSlugs, writeRegisteredSlugs } = require('./_blob');
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
