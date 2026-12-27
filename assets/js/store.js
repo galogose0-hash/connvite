@@ -120,19 +120,182 @@
     }).join('');
   }
 
-  let mkScrollScheduled = false;
-  function syncMobileDots() {
+  const mk = {
+    items: [], loop: false, n: 0, cardW: 0, gap: 14, step: 0, pad: 0,
+    current: 0, target: 0, raf: 0, dragging: false, dragMoved: false,
+    pid: null, startX: 0, startPos: 0, lastX: 0, lastT: 0, velocity: 0, wheelTimer: 0
+  };
+  const mkMod = (n, m) => ((n % m) + m) % m;
+  const mkMax = () => Math.max(0, (mk.n - 1) * mk.step);
+  const mkClamp = (v) => mk.loop ? v : Math.max(0, Math.min(mkMax(), v));
+
+  function mkNormalize() {
+    if (!mk.loop || !mk.n || !mk.step) return;
+    const total = mk.n * mk.step;
+    while (mk.current < (mk.n - 0.5) * mk.step) { mk.current += total; mk.target += total; }
+    while (mk.current >= (2 * mk.n - 0.5) * mk.step) { mk.current -= total; mk.target -= total; }
+  }
+
+  function mkApply() {
     const vp = $('#mkViewport');
-    const dots = $$('.mk-dot');
-    if (!vp || !dots.length) return;
-    const center = vp.scrollLeft + vp.clientWidth / 2;
-    let best = 0;
-    let bestDist = Infinity;
-    $$('#mkTrack .product-card').forEach((card, i) => {
-      const d = Math.abs(card.offsetLeft + card.offsetWidth / 2 - center);
-      if (d < bestDist) { bestDist = d; best = i; }
+    const track = $('#mkTrack');
+    if (!vp || !track || !mk.n) return;
+    mkNormalize();
+    mk.current = mkClamp(mk.current);
+    mk.target = mkClamp(mk.target);
+    track.style.transform = `translate3d(${(mk.pad - mk.current).toFixed(2)}px,0,0)`;
+    const cards = track.children;
+    for (let i = 0; i < cards.length; i++) {
+      const card = cards[i];
+      const d = Math.min(Math.abs(i * mk.step - mk.current) / mk.step, 2.5);
+      const t = Math.max(0, 1 - d / 2.5);
+      const e = t * t * (3 - 2 * t);
+      card.style.transform = `translate3d(0,${(8 - 8 * e).toFixed(2)}px,0) scale(${(0.92 + 0.08 * e).toFixed(4)})`;
+      card.style.opacity = (0.72 + 0.28 * e).toFixed(3);
+      card.style.zIndex = String(d < 0.55 ? 3 : d < 1.55 ? 2 : 1);
+      card.classList.toggle('is-center', d < 0.55);
+    }
+    const real = mk.loop
+      ? mkMod(Math.round(mk.current / mk.step), mk.n)
+      : Math.max(0, Math.min(mk.n - 1, Math.round(mk.current / mk.step)));
+    $$('.mk-dot').forEach((dot, i) => {
+      const on = i === real;
+      dot.classList.toggle('active', on);
+      dot.setAttribute('aria-selected', String(on));
     });
-    dots.forEach((dot, i) => dot.classList.toggle('active', i === best));
+  }
+
+  function mkEnsureRAF() {
+    if (mk.raf) return;
+    const tick = () => {
+      mk.raf = 0;
+      if (!mk.dragging) {
+        const diff = mk.target - mk.current;
+        mk.current += diff * 0.16;
+        if (Math.abs(diff) < 0.4) mk.current = mk.target;
+      }
+      mkApply();
+      if (mk.dragging || Math.abs(mk.target - mk.current) > 0.4) mk.raf = requestAnimationFrame(tick);
+    };
+    mk.raf = requestAnimationFrame(tick);
+  }
+
+  function mkSnap() {
+    mk.target = mkClamp(Math.round(mk.target / mk.step) * mk.step);
+    mkEnsureRAF();
+  }
+
+  function mkGoIndex(index) {
+    if (!mk.n || !mk.step) return;
+    let best = null;
+    let bestDist = Infinity;
+    for (let k = -1; k <= Math.ceil(mk.current / (mk.n * mk.step)) + 1; k++) {
+      const pos = (k * mk.n + index) * mk.step;
+      const d = Math.abs(pos - mk.current);
+      if (d < bestDist) { bestDist = d; best = pos; }
+    }
+    mk.target = mkClamp(best);
+    mkEnsureRAF();
+  }
+
+  function mkLayout(keepReal = 0) {
+    const vp = $('#mkViewport');
+    const track = $('#mkTrack');
+    if (!vp || !track || !mk.n) return;
+    const w = vp.clientWidth;
+    mk.cardW = Math.floor(Math.min(w * 0.78, 320));
+    mk.gap = 14;
+    mk.step = mk.cardW + mk.gap;
+    mk.pad = (w - mk.cardW) / 2;
+    track.style.gap = mk.gap + 'px';
+    const items = mk.loop ? [...mk.items, ...mk.items, ...mk.items] : mk.items;
+    track.innerHTML = items.map((p, i) => productCard(p, mk.loop ? i % mk.n : i)).join('');
+    $$('.product-card', track).forEach(card => {
+      card.style.width = mk.cardW + 'px';
+      card.style.flex = '0 0 auto';
+    });
+    const real = Math.max(0, Math.min(mk.n - 1, keepReal));
+    mk.current = mk.target = mk.loop ? (mk.n + real) * mk.step : real * mk.step;
+    mkApply();
+  }
+
+  function mkBind() {
+    const vp = $('#mkViewport');
+    if (!vp || vp.dataset.bound) return;
+    vp.dataset.bound = '1';
+
+    vp.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || !mk.n) return;
+      if (e.target.closest('.btn-arrow, .btn-preview')) return;
+      mk.dragging = true; mk.dragMoved = false;
+      mk.pid = e.pointerId;
+      mk.startX = e.clientX;
+      mk.startPos = mk.current;
+      mk.lastX = e.clientX; mk.lastT = performance.now(); mk.velocity = 0;
+      vp.classList.add('dragging');
+      try { vp.setPointerCapture(e.pointerId); } catch {}
+      mkEnsureRAF();
+    });
+    vp.addEventListener('pointermove', (e) => {
+      if (!mk.dragging || e.pointerId !== mk.pid) return;
+      const dx = e.clientX - mk.startX;
+      if (!mk.dragMoved && Math.abs(dx) < 6) return;
+      mk.dragMoved = true;
+      const now = performance.now();
+      const dt = Math.max(1, now - mk.lastT);
+      mk.velocity = (e.clientX - mk.lastX) / dt * 16;
+      mk.lastX = e.clientX; mk.lastT = now;
+      mk.current = mkClamp(mk.startPos - dx);
+      mk.target = mk.current;
+      mkEnsureRAF();
+      e.preventDefault();
+    });
+    const endDrag = () => {
+      if (!mk.dragging) return;
+      const moved = mk.dragMoved;
+      mk.dragging = false;
+      vp.classList.remove('dragging');
+      try { vp.releasePointerCapture(mk.pid); } catch {}
+      if (moved) {
+        const momentum = Math.max(-mk.step * 1.6, Math.min(mk.step * 1.6, -mk.velocity * 14));
+        mk.target = mkClamp(mk.current + momentum);
+        mkSnap();
+        vp._dragJustEnded = Date.now();
+      } else {
+        mk.current = mk.target = mk.startPos;
+        mkEnsureRAF();
+      }
+    };
+    vp.addEventListener('pointerup', endDrag);
+    vp.addEventListener('pointercancel', endDrag);
+    vp.addEventListener('dragstart', (e) => e.preventDefault());
+    vp.addEventListener('click', (e) => {
+      if (Date.now() - (vp._dragJustEnded || 0) < 260) {
+        e.preventDefault(); e.stopPropagation();
+      }
+    }, true);
+
+    vp.addEventListener('wheel', (e) => {
+      if (!mk.n) return;
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (!delta) return;
+      const next = mkClamp(mk.target + Math.max(-mk.step * 1.2, Math.min(mk.step * 1.2, delta * 1.1)));
+      if (!mk.loop && next === mk.target && (delta < 0 ? mk.target <= 0 : mk.target >= mkMax())) return;
+      e.preventDefault();
+      mk.target = next;
+      mkEnsureRAF();
+      clearTimeout(mk.wheelTimer);
+      mk.wheelTimer = setTimeout(mkSnap, 140);
+    }, { passive: false });
+
+    window.addEventListener('resize', () => {
+      clearTimeout(mk._resizeTimer);
+      mk._resizeTimer = setTimeout(() => {
+        if (!mk.n || window.innerWidth > 767) return;
+        const real = mk.loop ? mkMod(Math.round(mk.current / mk.step), mk.n) : Math.round(mk.current / mk.step);
+        mkLayout(real);
+      }, 120);
+    });
   }
 
   function renderMobileKoleksi(list) {
@@ -140,15 +303,19 @@
     const dots = $('#mkDots');
     const vp = $('#mkViewport');
     if (!track || !dots || !vp) return;
-    if (!list.length) {
+    mk.items = list || [];
+    mk.n = mk.items.length;
+    mk.loop = mk.n > 3;
+    if (!mk.n) {
+      mk.current = mk.target = 0;
+      track.style.transform = 'translate3d(0,0,0)';
       track.innerHTML = `<div class="mk-empty">${searchQuery ? 'Tidak ada tema yang cocok dengan pencarianmu.' : `Belum ada tema untuk kategori ${activeFilter}. Coba pilih kategori lain.`}</div>`;
       dots.innerHTML = '';
       return;
     }
-    track.innerHTML = list.map((p, i) => productCard(p, i)).join('');
-    dots.innerHTML = list.map((_, i) => `<button type="button" class="mk-dot${i === 0 ? ' active' : ''}" data-mk-index="${i}" aria-label="Tema ${i + 1}"></button>`).join('');
-    vp.scrollLeft = 0;
-    syncMobileDots();
+    dots.innerHTML = mk.items.map((_, i) => `<button type="button" class="mk-dot${i === 0 ? ' active' : ''}" data-mk-index="${i}" aria-label="Tema ${i + 1}" role="tab" aria-selected="${i === 0}"></button>`).join('');
+    mkLayout(0);
+    mkBind();
   }
 
   // ---------- Best Seller: ranking + looping carousel (ringan) ----------
@@ -525,20 +692,11 @@
         if (chip) setFilter(chip.getAttribute('data-category'), false);
       });
     }
-    const mkViewport = $('#mkViewport');
-    if (mkViewport) {
-      mkViewport.addEventListener('scroll', () => {
-        if (mkScrollScheduled) return;
-        mkScrollScheduled = true;
-        requestAnimationFrame(() => { mkScrollScheduled = false; syncMobileDots(); });
-      }, { passive: true });
-    }
     const mkDots = $('#mkDots');
     if (mkDots) {
       mkDots.addEventListener('click', (e) => {
         const dot = e.target.closest('.mk-dot');
-        const card = dot && $$('#mkTrack .product-card')[Number(dot.getAttribute('data-mk-index'))];
-        if (card && mkViewport) mkViewport.scrollTo({ left: card.offsetLeft - (mkViewport.clientWidth - card.offsetWidth) / 2, behavior: 'smooth' });
+        if (dot) mkGoIndex(Number(dot.getAttribute('data-mk-index')));
       });
     }
   }

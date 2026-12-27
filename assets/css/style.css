@@ -1130,19 +1130,19 @@ table.data-table tr:hover td { background: #FFFCFA; }
 
   .mobile-koleksi-carousel { display:block; margin-top:6px; }
   .mk-viewport {
-    overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none;
-    -webkit-overflow-scrolling:touch; touch-action:pan-x pan-y;
-    padding:14px 16px 20px; margin:0 -16px;
+    position:relative; overflow:hidden; padding:14px 0 20px;
+    cursor:grab; touch-action:pan-y; user-select:none;
     -webkit-mask-image:linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
     mask-image:linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
   }
-  .mk-viewport::-webkit-scrollbar { display:none; }
-  .mk-track { display:flex; align-items:stretch; gap:14px; }
+  .mk-viewport.dragging { cursor:grabbing; }
+  .mk-track { display:flex; align-items:stretch; gap:14px; will-change:transform; transform:translate3d(0,0,0); }
   .mk-track .product-card {
-    flex:0 0 78vw; max-width:320px; scroll-snap-align:center;
-    background:#fff; border:1px solid #EAE2DB; border-radius:20px; overflow:hidden;
+    flex:0 0 auto; background:#fff; border:1px solid #EAE2DB; border-radius:20px; overflow:hidden;
     box-shadow:0 8px 20px rgba(43,51,37,.06); animation:none;
+    transform-origin:center bottom; will-change:transform, opacity;
   }
+  .mk-track .product-card.is-center .thumb-art { transform:scale(1.01); }
   .mk-track .product-card .product-thumb { aspect-ratio:4 / 4.1; }
   .mk-track .product-card .product-name { font-size:18px; }
   .mk-track .product-card .price { font-size:18px; }
