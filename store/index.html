@@ -25,9 +25,9 @@
           <span class="brand-sub" id="brandSub">by Connvel Team</span>
         </a>
         <div class="nav-links">
+          <a href="#best-seller">Best Sellers</a>
           <a href="#koleksi">Koleksi</a>
           <a href="#kategori">Kategori Acara</a>
-          <a href="#best-seller">Best Sellers</a>
           <a href="/">Tentang Connvite</a>
         </div>
         <div class="nav-actions">
@@ -51,9 +51,9 @@
             <input type="text" id="searchInputMobile" placeholder="Cari tema undangan..." aria-label="Cari produk">
           </div>
         </div>
+        <a href="#best-seller">Best Sellers</a>
         <a href="#koleksi">Koleksi</a>
         <a href="#kategori">Kategori Acara</a>
-        <a href="#best-seller">Best Sellers</a>
         <a href="/">Tentang Connvite</a>
       </div>
     </div>
@@ -127,6 +127,34 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Best Seller -->
+    <section class="section" id="best-seller">
+      <div class="container">
+        <div class="section-head row">
+          <div>
+            <p class="eyebrow">Best Sellers</p>
+            <h2 class="section-title">Paling banyak <span class="serif-italic">dipilih.</span></h2>
+            <p class="section-desc">Tema undangan digital favorit pelanggan Connvite.</p>
+          </div>
+          <div class="bs-head-actions">
+            <a class="btn btn-outline btn-sm hide-mobile" href="#koleksi">Lihat Semua Tema</a>
+            <div class="bs-nav hide-mobile">
+              <button class="bs-nav-btn" id="bsPrev" aria-label="Sebelumnya" type="button"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+              <button class="bs-nav-btn" id="bsNext" aria-label="Berikutnya" type="button"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="bs-carousel" id="bestSellerCarousel" aria-label="Koleksi best seller">
+          <div class="bs-viewport" id="bsViewport">
+            <div class="bs-track" id="bestSellerTrack">
+              <!-- best sellers rendered by JS -->
+            </div>
+          </div>
+        </div>
+        <div class="bs-dots" id="bsDots" aria-label="Pilih produk best seller"></div>
       </div>
     </section>
 
@@ -262,33 +290,6 @@
       </div>
     </section>
 
-    <!-- Best Seller -->
-    <section class="section" id="best-seller">
-      <div class="container">
-        <div class="section-head row">
-          <div>
-            <p class="eyebrow">Best Sellers</p>
-            <h2 class="section-title">Paling banyak <span class="serif-italic">dipilih.</span></h2>
-            <p class="section-desc">Tema undangan digital favorit pelanggan Connvite.</p>
-          </div>
-          <div class="bs-head-actions">
-            <a class="btn btn-outline btn-sm hide-mobile" href="#koleksi">Lihat Semua Tema</a>
-            <div class="bs-nav hide-mobile">
-              <button class="bs-nav-btn" id="bsPrev" aria-label="Sebelumnya" type="button"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-              <button class="bs-nav-btn" id="bsNext" aria-label="Berikutnya" type="button"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-            </div>
-          </div>
-        </div>
-        <div class="bs-carousel" id="bestSellerCarousel" aria-label="Koleksi best seller">
-          <div class="bs-viewport" id="bsViewport">
-            <div class="bs-track" id="bestSellerTrack">
-              <!-- best sellers rendered by JS -->
-            </div>
-          </div>
-        </div>
-        <div class="bs-dots" id="bsDots" aria-label="Pilih produk best seller"></div>
-      </div>
-    </section>
   </main>
 
   <!-- Not Found (shown by JS when slug invalid) -->

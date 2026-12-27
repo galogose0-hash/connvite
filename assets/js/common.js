@@ -391,6 +391,117 @@ window.Connvite = (() => {
     });
   })();
 
+  const TAB_LABELS = {
+    summary: 'Ringkasan', overview: 'Ringkasan', official: 'Pesanan', orders: 'Pesanan',
+    products: 'Produk', affiliates: 'Affiliate', commissions: 'Komisi',
+    settings: 'Akun', messages: 'Pesan', withdraw: 'Cairkan'
+  };
+  const TAB_PRIORITY = ['summary', 'overview', 'official', 'orders', 'products', 'messages', 'commissions', 'withdraw', 'affiliates', 'settings'];
+
+  const labelTableRows = () => {
+    document.querySelectorAll('table.data-table').forEach(table => {
+      const heads = Array.from(table.querySelectorAll('thead th')).map(th => th.textContent.trim());
+      if (!heads.length) return;
+      table.querySelectorAll('tbody tr').forEach(tr => {
+        let col = 0;
+        Array.from(tr.children).forEach(td => {
+          const span = Number(td.getAttribute('colspan') || 1);
+          if (span === 1 && heads[col]) td.setAttribute('data-label', heads[col]);
+          col += span;
+        });
+      });
+    });
+  };
+
+  const initMobileDashNav = () => {
+    const shell = document.getElementById('dashboardShell');
+    const sidebar = shell && shell.querySelector('.dash-sidebar');
+    if (!shell || !sidebar) return;
+    const tabs = Array.from(sidebar.querySelectorAll('.dash-nav button[data-tab]'));
+    if (!tabs.length) return;
+    const info = new Map(tabs.map(b => [b.getAttribute('data-tab'), b]));
+    const ordered = [...tabs].sort((a, b) => {
+      const ia = TAB_PRIORITY.indexOf(a.getAttribute('data-tab'));
+      const ib = TAB_PRIORITY.indexOf(b.getAttribute('data-tab'));
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+    const mainTabs = ordered.length <= 5 ? ordered : ordered.slice(0, 4);
+    const moreTabs = ordered.length <= 5 ? [] : ordered.slice(4);
+
+    const makeBtn = (tab) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('data-tab', tab);
+      const ic = info.get(tab).querySelector('.nav-ic');
+      btn.innerHTML = (ic ? ic.outerHTML : '') + `<span>${TAB_LABELS[tab] || info.get(tab).textContent.trim()}</span>`;
+      return btn;
+    };
+
+    const nav = document.createElement('nav');
+    nav.className = 'mobile-bottom-nav';
+    mainTabs.forEach(tab => nav.appendChild(makeBtn(tab.getAttribute('data-tab'))));
+
+    let sheet = null;
+    if (moreTabs.length || sidebar.querySelector('a[href]')) {
+      sheet = document.createElement('div');
+      sheet.className = 'mobile-more-sheet';
+      const card = document.createElement('div');
+      card.className = 'mobile-more-card';
+      card.innerHTML = '<p class="mobile-more-title">Menu lainnya</p>';
+      const list = document.createElement('div');
+      list.className = 'mobile-more-list';
+      moreTabs.forEach(t => list.appendChild(makeBtn(t.getAttribute('data-tab'))));
+      sidebar.querySelectorAll('a[href]').forEach(a => {
+        const clone = document.createElement('a');
+        clone.href = a.getAttribute('href');
+        if (a.getAttribute('target')) clone.target = a.getAttribute('target');
+        const ic = a.querySelector('.nav-ic');
+        clone.innerHTML = (ic ? ic.outerHTML : '') + `<span>${a.textContent.trim()}</span>`;
+        list.appendChild(clone);
+      });
+      if (document.getElementById('logoutBtn')) {
+        const lb = document.createElement('button');
+        lb.type = 'button';
+        lb.id = 'mobileLogoutBtn';
+        lb.textContent = 'Keluar';
+        list.appendChild(lb);
+      }
+      card.appendChild(list);
+      sheet.appendChild(card);
+      sheet.addEventListener('click', e => { if (e.target === sheet) sheet.classList.remove('open'); });
+      shell.appendChild(sheet);
+    }
+
+    if (moreTabs.length) {
+      const moreBtn = document.createElement('button');
+      moreBtn.type = 'button';
+      moreBtn.innerHTML = '<span class="nav-ic"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg></span><span>Lainnya</span>';
+      moreBtn.addEventListener('click', () => sheet.classList.add('open'));
+      nav.appendChild(moreBtn);
+    }
+
+    shell.appendChild(nav);
+
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('.mobile-bottom-nav [data-tab], .mobile-more-list [data-tab], .mobile-more-list a, #mobileLogoutBtn');
+      if (!btn) return;
+      if (sheet) sheet.classList.remove('open');
+      if (btn.id === 'mobileLogoutBtn') {
+        const original = document.getElementById('logoutBtn');
+        if (original) original.click();
+      }
+    });
+  };
+
+  labelTableRows();
+  initMobileDashNav();
+  let tableLabelScheduled = false;
+  new MutationObserver(() => {
+    if (tableLabelScheduled) return;
+    tableLabelScheduled = true;
+    requestAnimationFrame(() => { tableLabelScheduled = false; labelTableRows(); });
+  }).observe(document.body, { childList: true, subtree: true });
+
   const setupReveal = () => {
     // Simple no-op placeholder for future; kept light
   };

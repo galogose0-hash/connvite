@@ -1067,6 +1067,8 @@
 
   const switchTab = (tab) => {
     activeAdminTab = tab;
+    const shellEl = document.getElementById('dashboardShell');
+    if (shellEl) shellEl.classList.toggle('dash-shell-compact', tab !== 'summary');
     $$('[data-tab]').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === tab));
     $$('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
     if (tab === 'messages') syncMsgSwitchUI();

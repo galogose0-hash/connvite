@@ -379,13 +379,13 @@
 
   const switchTab = (tab) => {
     activeAffTab = tab;
-    $$('.dash-nav button[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+    $$('[data-tab]').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === tab));
     $$('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
     updateAffDots(true);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  $$('.dash-nav button[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+  $$('[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.getAttribute('data-tab'))));
   $$('[data-goto-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.getAttribute('data-goto-tab'))));
   $('#affiliateSelect').addEventListener('change', (e) => selectAffiliate(e.target.value));
   $('#orderStatusFilter').addEventListener('change', renderAllOrders);
