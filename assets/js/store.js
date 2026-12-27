@@ -106,6 +106,49 @@
     els.loadMoreBtn.textContent = showAll ? 'Tampilkan Lebih Sedikit' : 'Lihat Lebih Banyak';
     els.koleksi.classList.toggle('expanded', showAll && canLoadMore);
     if (els.heroCard) els.heroCard.classList.toggle('expanded-hero', showAll && canLoadMore);
+    renderMobileKoleksi(filtered);
+  }
+
+  function renderMobileCatChips() {
+    const container = $('#mobileCatChips');
+    if (!container) return;
+    container.innerHTML = CATEGORIES.map(cat => {
+      const count = cat.value === 'Semua' ? products.length : products.filter(p => p.category === cat.value).length;
+      return `<button type="button" class="mobile-cat-chip${activeFilter === cat.value ? ' active' : ''}" role="tab" aria-selected="${activeFilter === cat.value}" data-category="${C.escapeHTML(cat.value)}">
+        ${iconSvg(cat.icon)}<span>${C.escapeHTML(cat.label)}</span><span class="cat-chip-count">${count}</span>
+      </button>`;
+    }).join('');
+  }
+
+  let mkScrollScheduled = false;
+  function syncMobileDots() {
+    const vp = $('#mkViewport');
+    const dots = $$('.mk-dot');
+    if (!vp || !dots.length) return;
+    const center = vp.scrollLeft + vp.clientWidth / 2;
+    let best = 0;
+    let bestDist = Infinity;
+    $$('#mkTrack .product-card').forEach((card, i) => {
+      const d = Math.abs(card.offsetLeft + card.offsetWidth / 2 - center);
+      if (d < bestDist) { bestDist = d; best = i; }
+    });
+    dots.forEach((dot, i) => dot.classList.toggle('active', i === best));
+  }
+
+  function renderMobileKoleksi(list) {
+    const track = $('#mkTrack');
+    const dots = $('#mkDots');
+    const vp = $('#mkViewport');
+    if (!track || !dots || !vp) return;
+    if (!list.length) {
+      track.innerHTML = `<div class="mk-empty">${searchQuery ? 'Tidak ada tema yang cocok dengan pencarianmu.' : `Belum ada tema untuk kategori ${activeFilter}. Coba pilih kategori lain.`}</div>`;
+      dots.innerHTML = '';
+      return;
+    }
+    track.innerHTML = list.map((p, i) => productCard(p, i)).join('');
+    dots.innerHTML = list.map((_, i) => `<button type="button" class="mk-dot${i === 0 ? ' active' : ''}" data-mk-index="${i}" aria-label="Tema ${i + 1}"></button>`).join('');
+    vp.scrollLeft = 0;
+    syncMobileDots();
   }
 
   // ---------- Best Seller: ranking + looping carousel (ringan) ----------
@@ -420,6 +463,12 @@
     $$('.occasion-card[data-filter]').forEach(card => {
       card.classList.toggle('active', card.dataset.filter === activeFilter);
     });
+    $$('.mobile-cat-chip').forEach(chip => {
+      const on = chip.getAttribute('data-category') === activeFilter;
+      chip.classList.toggle('active', on);
+      chip.setAttribute('aria-selected', String(on));
+      if (on) chip.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    });
   }
 
   function setFilter(cat, scroll = true) {
@@ -465,8 +514,39 @@
     opts[focusedCatIndex].scrollIntoView({ block: 'nearest' });
   }
 
+  let mobileKoleksiBound = false;
+  function bindMobileKoleksi() {
+    if (mobileKoleksiBound) return;
+    mobileKoleksiBound = true;
+    const mobileChips = $('#mobileCatChips');
+    if (mobileChips) {
+      mobileChips.addEventListener('click', (e) => {
+        const chip = e.target.closest('.mobile-cat-chip');
+        if (chip) setFilter(chip.getAttribute('data-category'), false);
+      });
+    }
+    const mkViewport = $('#mkViewport');
+    if (mkViewport) {
+      mkViewport.addEventListener('scroll', () => {
+        if (mkScrollScheduled) return;
+        mkScrollScheduled = true;
+        requestAnimationFrame(() => { mkScrollScheduled = false; syncMobileDots(); });
+      }, { passive: true });
+    }
+    const mkDots = $('#mkDots');
+    if (mkDots) {
+      mkDots.addEventListener('click', (e) => {
+        const dot = e.target.closest('.mk-dot');
+        const card = dot && $$('#mkTrack .product-card')[Number(dot.getAttribute('data-mk-index'))];
+        if (card && mkViewport) mkViewport.scrollTo({ left: card.offsetLeft - (mkViewport.clientWidth - card.offsetWidth) / 2, behavior: 'smooth' });
+      });
+    }
+  }
+
   function bindFilters() {
     renderCategoryOptions();
+    renderMobileCatChips();
+    bindMobileKoleksi();
     const trigger = catTriggerEl();
     if (trigger) {
       trigger.addEventListener('click', () => {
