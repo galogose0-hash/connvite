@@ -72,6 +72,7 @@ window.Connvite = (() => {
   };
   const saveOrders = (orders) => localStorage.setItem('connvite_orders', JSON.stringify(orders));
   const seedOrders = async () => {
+    await syncReady;
     const existing = getOrders();
     if (existing && Array.isArray(existing)) return existing;
     const res = await fetch('/data/orders.json');
@@ -184,6 +185,7 @@ window.Connvite = (() => {
   };
   const saveProductsLS = (p) => localStorage.setItem(PRODUCTS_KEY, JSON.stringify(p));
   const loadProducts = async () => {
+    await syncReady;
     const local = getProductsLS();
     if (local && Array.isArray(local) && local.length) return local;
     try {
@@ -206,6 +208,7 @@ window.Connvite = (() => {
   };
   const saveAffiliatesLS = (a) => localStorage.setItem('connvite_affiliates', JSON.stringify(a));
   const loadAffiliates = async () => {
+    await syncReady;
     const local = getAffiliatesLS();
     if (local && Array.isArray(local)) return local;
     try {
@@ -292,6 +295,102 @@ window.Connvite = (() => {
     try { localStorage.setItem(NAV_SEEN_KEY, JSON.stringify(all)); } catch {}
   };
 
+  const SHARED_KEYS = [
+    'connvite_products_v2', 'connvite_affiliates', 'connvite_orders',
+    'connvite_messages', 'connvite_newsletter', 'connvite_affiliate_registrations',
+    'connvite_affiliate_users_v1', 'connvite_connvel_users_v1',
+    'connvite_commission_ledger', 'connvite_withdrawals',
+    'connvite_withdrawal_deductions', 'connvite_admin_whatsapp'
+  ];
+  const isSharedKey = (key) => SHARED_KEYS.includes(key) || /^connvite_product_metrics_[a-zA-Z0-9_-]+$/.test(key || '');
+
+  let applyingRemote = false;
+  const pendingPushes = new Set();
+  const pushTimers = new Map();
+  const nativeSetItem = Storage.prototype.setItem;
+
+  async function pushKey(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      const value = raw === null ? null : JSON.parse(raw);
+      const res = await fetch('/api/state', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key, value })
+      });
+      if (!res.ok) console.warn('sync push failed', key, res.status);
+    } catch (e) {
+      console.warn('sync push error', key, e);
+    }
+  }
+
+  function schedulePush(key) {
+    pendingPushes.add(key);
+    if (pushTimers.has(key)) clearTimeout(pushTimers.get(key));
+    pushTimers.set(key, setTimeout(() => {
+      pushTimers.delete(key);
+      pendingPushes.delete(key);
+      pushKey(key);
+    }, 250));
+  }
+
+  Storage.prototype.setItem = function(key, value) {
+    nativeSetItem.call(this, key, value);
+    if (this === localStorage && !applyingRemote && isSharedKey(key)) schedulePush(key);
+  };
+
+  async function pullState(emitEvents = true) {
+    try {
+      const res = await fetch('/api/state', { cache: 'no-store' });
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (!data || !data.ok || !data.state || typeof data.state !== 'object') return null;
+      const changedKeys = [];
+      applyingRemote = true;
+      try {
+        Object.entries(data.state).forEach(([key, value]) => {
+          if (!isSharedKey(key) || pendingPushes.has(key) || pushTimers.has(key)) return;
+          const next = value === null ? null : JSON.stringify(value);
+          const prev = localStorage.getItem(key);
+          if (prev !== next) {
+            if (next === null) localStorage.removeItem(key);
+            else nativeSetItem.call(localStorage, key, next);
+            if (emitEvents) {
+              try { window.dispatchEvent(new StorageEvent('storage', { key, oldValue: prev, newValue: next })); }
+              catch {}
+              changedKeys.push(key);
+            }
+          }
+        });
+      } finally {
+        applyingRemote = false;
+      }
+      if (changedKeys.length) {
+        try { window.dispatchEvent(new CustomEvent('connvite:sync', { detail: { keys: changedKeys } })); }
+        catch {}
+      }
+      return data.state;
+    } catch (e) {
+      console.warn('sync pull error', e);
+      return null;
+    }
+  }
+
+  const syncReady = (async () => {
+    const state = await pullState(false);
+    if (state) {
+      const toSeed = SHARED_KEYS.filter(k => !(k in state) && localStorage.getItem(k) !== null);
+      await Promise.all(toSeed.map(pushKey));
+    }
+    setInterval(() => {
+      if (document.visibilityState === 'visible') pullState();
+    }, 12000);
+    window.addEventListener('focus', () => pullState());
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') pullState();
+    });
+  })();
+
   const setupReveal = () => {
     // Simple no-op placeholder for future; kept light
   };
@@ -307,6 +406,6 @@ window.Connvite = (() => {
     getAdminWhatsapp, saveAdminWhatsapp, syncNavDots,
     getProductsLS, saveProductsLS, loadProducts,
     getAffiliatesLS, saveAffiliatesLS, loadAffiliates,
-    initMobileNav, bindCopyButtons
+    initMobileNav, bindCopyButtons, syncReady, syncNow: () => pullState()
   };
 })();

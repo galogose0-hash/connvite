@@ -26,7 +26,10 @@
   };
   const saveConnvelOverrides = (list) => localStorage.setItem(CONNVEL_USERS_KEY, JSON.stringify(list));
 
+  window.addEventListener('connvite:sync', () => { usersCache = null; });
+
   async function loadUsers() {
+    await window.Connvite.syncReady;
     if (!usersCache) {
       const res = await fetch(USERS_URL);
       if (!res.ok) throw new Error('Gagal memuat data akun.');

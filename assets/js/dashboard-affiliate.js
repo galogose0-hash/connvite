@@ -415,6 +415,23 @@
     });
   }
 
+  window.addEventListener('connvite:sync', async () => {
+    affiliates = await C.loadAffiliates();
+    products = await C.loadProducts();
+    orders = C.getOrders() || [];
+    withdrawals = C.getWithdrawals();
+    renderStoreSelect();
+    if (current) {
+      const found = affiliates.find(a => a.slug === current.slug);
+      if (found) current = { ...current, ...found };
+      renderStats();
+      renderRecent();
+      renderAllOrders();
+      renderCommissionProducts();
+      renderWithdraw();
+    }
+  });
+
   let lastWibPeriod = C.currentWibPeriod();
   setInterval(() => {
     const period = C.currentWibPeriod();

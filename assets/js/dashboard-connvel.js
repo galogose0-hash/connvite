@@ -1116,6 +1116,34 @@
     updateAdminDots(true);
   }
 
+  window.addEventListener('connvite:sync', async () => {
+    affiliates = await C.loadAffiliates();
+    products = await C.loadProducts();
+    orders = C.getOrders() || [];
+    messages = loadMessages();
+    newsletters = loadNewsletters();
+    withdrawals = C.getWithdrawals();
+    registrations = loadRegistrations();
+    const userData = await window.ConnviteAuth.loadUsers();
+    affiliateCreds = {};
+    (userData.affiliate || []).forEach(u => { affiliateCreds[u.slug] = u; });
+    renderStats();
+    renderStoreFilter();
+    renderOrders();
+    renderOfficialOrders();
+    renderProductsTable();
+    renderRegistrations();
+    renderAffiliates();
+    renderCommissions();
+    renderMessages();
+    renderNewsletters();
+    syncMsgSwitchUI();
+    syncAffiliateSlugs();
+    refreshAdminWa();
+    refreshAdminAccountInfo();
+    updateAdminDots();
+  });
+
   window.addEventListener('storage', (e) => {
     if (e.key === REGISTRATIONS_KEY) {
       registrations = loadRegistrations();

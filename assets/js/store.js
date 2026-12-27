@@ -1004,7 +1004,18 @@
     setText('brandSub', 'by Connvel Team');
   }
 
+  window.addEventListener('connvite:sync', async () => {
+    try { products = await C.loadProducts(); }
+    catch { return; }
+    if (!Array.isArray(products)) return;
+    bindFilters();
+    renderProducts();
+    renderBestSellers();
+    updateCartUI();
+  });
+
   async function init() {
+    await C.syncReady;
     C.initMobileNav();
     C.bindCopyButtons();
 

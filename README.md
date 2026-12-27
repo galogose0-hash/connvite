@@ -16,7 +16,11 @@ Project ini disiapkan untuk Vercel:
 - API Serverless Function:
   - `POST /api/affiliates/sync` — menyimpan slug affiliate terdaftar.
   - `GET /api/store/:slug` (rewrite dari `/store/:slug`) — validasi slug & render halaman toko.
-- Penyimpanan slug affiliate memakai **Vercel Blob (Private)** (key `connvite/registered-affiliates.json`), dibaca/ditulis hanya lewat Serverless Function.
+  - `GET/PUT /api/state` — sinkronisasi data bersama antar perangkat (produk, pesanan, pesan, newsletter, affiliate, komisi, dll).
+- Penyimpanan memakai **Vercel Blob (Private)**:
+  - `connvite/registered-affiliates.json` — slug affiliate terdaftar.
+  - `connvite/state.json` — state bersama seluruh dashboard & toko; dibaca/ditulis hanya lewat Serverless Function.
+  - `assets/js/common.js` memasang lapisan sinkronisasi: tulis ke shared key otomatis di-push ke `/api/state`, dan tiap 12 detik / saat fokus halaman menarik perubahan terbaru lalu memperbarui UI.
 
 ### Langkah deploy
 1. Push repo ini ke GitHub.

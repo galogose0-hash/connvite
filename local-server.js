@@ -22,6 +22,38 @@ const readRegisteredSlugs = () => {
   } catch { return []; }
 };
 
+const STATE_PATH = path.join(ROOT, 'data', '.state.json');
+const ALLOWED_STATE_KEYS = new Set([
+  'connvite_products_v2', 'connvite_affiliates', 'connvite_orders',
+  'connvite_messages', 'connvite_newsletter', 'connvite_affiliate_registrations',
+  'connvite_affiliate_users_v1', 'connvite_connvel_users_v1',
+  'connvite_commission_ledger', 'connvite_withdrawals',
+  'connvite_withdrawal_deductions', 'connvite_admin_whatsapp'
+]);
+const isAllowedStateKey = (key) => ALLOWED_STATE_KEYS.has(key) || /^connvite_product_metrics_[a-zA-Z0-9_-]+$/.test(key);
+const readState = () => {
+  try { return JSON.parse(fs.readFileSync(STATE_PATH, 'utf8')) || {}; }
+  catch { return {}; }
+};
+
+app.get('/api/state', (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  res.json({ ok: true, state: readState() });
+});
+
+app.put('/api/state', (req, res) => {
+  const key = String((req.body && req.body.key) || '');
+  if (!isAllowedStateKey(key)) return res.status(400).json({ ok: false, error: 'Invalid state key.' });
+  try {
+    const state = readState();
+    state[key] = req.body.value;
+    fs.writeFileSync(STATE_PATH, JSON.stringify(state), 'utf8');
+    res.json({ ok: true, key, storage: 'local', updatedAt: Date.now() });
+  } catch {
+    res.status(500).json({ ok: false, error: 'Gagal menyimpan data bersama.' });
+  }
+});
+
 app.post('/api/affiliates/sync', (req, res) => {
   const slugs = Array.isArray(req.body && req.body.slugs)
     ? req.body.slugs.filter(s => typeof s === 'string' && /^[a-z0-9-]+$/.test(s))
