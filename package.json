@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "Connvite - Undangan Digital Online by Connvel Team",
-  "main": "server.js",
+  "main": "local-server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node local-server.js"
   },
   "dependencies": {
     "@vercel/blob": "^3.0.1",
